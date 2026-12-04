@@ -591,7 +591,7 @@ class Crawler:
                     break
 
             # load Privacy Badger
-            self.driver.webextension.install(extension_path)
+            self.driver.install_web_extension(extension_path)
 
         elif self.browser == FIREFOX:
             opts = self.get_firefox_options()
@@ -603,14 +603,14 @@ class Crawler:
             # load Privacy Badger
             unpacked_addon_path = os.path.abspath(
                 os.path.join(self.pb_dir, 'src'))
-            self.driver.webextension.install(unpacked_addon_path)
+            self.driver.install_web_extension(unpacked_addon_path)
 
         # load another extension to run alongside PB
         if self.load_extension:
             self.extra_ext_dir = tempfile.TemporaryDirectory() # pylint:disable=consider-using-with
             with zipfile.ZipFile(self.load_extension, "r") as zf:
                 zf.extractall(self.extra_ext_dir.name)
-            self.driver.webextension.install(self.extra_ext_dir.name)
+            self.driver.install_web_extension(self.extra_ext_dir.name)
 
         # apply timeout settings
         self.driver.set_page_load_timeout(self.timeout)
